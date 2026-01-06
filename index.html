@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أنظمة التشغيل الشبكية - الملخص والاختبار</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --gray: #7f8c8d;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 50px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+            opacity: 0.2;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header h1 i {
+            color: var(--accent);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tab-btn {
+            background: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .tab-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+
+        .summary-section h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-accordion {
+            margin-bottom: 25px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .accordion-header {
+            background: var(--light);
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 5px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: #e0e6ea;
+        }
+
+        .accordion-header h3 {
+            color: var(--primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .accordion-header .icon {
+            transition: var(--transition);
+        }
+
+        .accordion-header.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            background: white;
+        }
+
+        .accordion-content.active {
+            padding: 20px;
+            max-height: 1000px;
+        }
+
+        .content-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .content-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .content-item h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .content-item ul {
+            padding-right: 20px;
+            margin-top: 10px;
+        }
+
+        .content-item li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .content-item li::before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: 5px;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .quiz-progress {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to left, var(--secondary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .quiz-question {
+            background: var(--light);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+        }
+
+        .quiz-question h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 4px solid var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .option:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .option.selected {
+            border-color: var(--secondary);
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(46, 204, 113, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--accent);
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .option input {
+            display: none;
+        }
+
+        .option-label {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #bbb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+            margin-top: 2px;
+        }
+
+        .option.selected .option-label {
+            border-color: var(--secondary);
+            background: var(--secondary);
+            color: white;
+        }
+
+        .option.correct .option-label {
+            border-color: var(--success);
+            background: var(--success);
+            color: white;
+        }
+
+        .option.incorrect .option-label {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .quiz-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quiz-btn.prev {
+            background: #f8f9fa;
+            color: var(--primary);
+            border: 2px solid #ddd;
+        }
+
+        .quiz-btn.next {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .quiz-btn.submit {
+            background: var(--success);
+            color: white;
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .result-container {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .result-container h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--secondary) 0% 0%, #eee 0% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .score-text {
+            position: relative;
+            z-index: 1;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .result-feedback {
+            font-size: 1.3rem;
+            margin-top: 20px;
+            color: var(--dark);
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .restart-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .restart-btn:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* English Translation */
+        .english-translation {
+            background: #f8f9fa;
+            border-left: 5px solid var(--accent);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px 0 0 8px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #2d3436;
+            display: none;
+        }
+
+        .english-translation.active {
+            display: block;
+        }
+
+        .english-translation h4 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .translation-toggle {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tab-btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .quiz-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .score-circle::before {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .score-text {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .summary-section, .quiz-container {
+                padding: 20px;
+            }
+            
+            .question-box, .quiz-question {
+                padding: 15px;
+            }
+            
+            .accordion-header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><i class="fas fa-server"></i> أنظمة التشغيل الشبكية</h1>
+                <p>الملخص الشامل والاختبار التفاعلي - المحاضرات 1 و 2</p>
+                <p>أ.د......</p>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="summary">
+                <i class="fas fa-file-alt"></i> الملخص الشامل
+            </button>
+            <button class="tab-btn" data-tab="quiz">
+                <i class="fas fa-brain"></i> الاختبار التفاعلي
+            </button>
+        </div>
+        
+        <!-- Summary Section -->
+        <section id="summary" class="content-section active">
+            <div class="summary-section">
+                <h2><i class="fas fa-book-open"></i> الملخص الشامل لأنظمة التشغيل</h2>
+                
+                <div class="topic-accordion">
+                    <div class="accordion-header">
+                        <h3><i class="fas fa-cogs"></i> خدمات نظام التشغيل</h3>
+                        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="content-item">
+                            <h4><i class="fas fa-user-check"></i> خدمات للمستخدم</h4>
+                            <ul>
+                                <li><strong>واجهة المستخدم:</strong> CLI (سطر الأوامر)، GUI (واجهة رسومية)، Touch-screen، Batch</li>
+                                <li><strong>تنفيذ البرامج:</strong> تحميل البرنامج في الذاكرة وتنفيذه وإنهاء التنفيذ</li>
+                                <li><strong>عمليات الإدخال/الإخراج:</strong> إدارة عمليات الإدخال والإخراج للملفات والأجهزة</li>
+                                <li><strong>التعامل مع نظام الملفات:</strong> إنشاء، حذف، قراءة، كتابة، بحث الملفات والمجلدات</li>
+                                <li><strong>الاتصالات:</strong> تبادل المعلومات بين العمليات على نفس الجهاز أو عبر الشبكة</li>
+                                <li><strong>كشف الأخطاء:</strong> مراقبة الأخطاء في الأجهزة والبرامج واتخاذ الإجراء المناسب</li>
+                            </ul>
+                            <button class="translation-toggle">
+                                <i class="fas fa-language"></i> عرض الترجمة الإنجليزية
+                            </button>
+                            <div class="english-translation">
+                                <h4><i class="fas fa-globe"></i> User Services</h4>
+                                <ul>
+                                    <li><strong>User Interface:</strong> CLI, GUI, Touch-screen, Batch</li>
+                                    <li><strong>Program Execution:</strong> Load program into memory, execute it, and terminate execution</li>
+                                    <li><strong>I/O Operations:</strong> Manage input/output operations for files and devices</li>
+                                    <li><strong>File-system Manipulation:</strong> Create, delete, read, write, search files and directories</li>
+                                    <li><strong>Communications:</strong> Exchange information between processes on same computer or over network</li>
+                                    <li><strong>Error Detection:</strong> Monitor errors in hardware and software and take appropriate action</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item">
+                            <h4><i class="fas fa-tasks"></i> خدمات للنظام</h4>
+                            <ul>
+                                <li><strong>تخصيص الموارد:</strong> توزيع موارد النظام (دورات المعالج، الذاكرة، التخزين، أجهزة الإدخال/الإخراج) على المستخدمين والوظائف</li>
+                                <li><strong>التسجيل والمحاسبة:</strong> تتبع استخدام الموارد من قبل المستخدمين</li>
+                                <li><strong>الحماية والأمان:</strong> التحكم في الوصول إلى الموارد، المصادقة، الدفاع ضد الهجمات</li>
+                            </ul>
+                            <button class="translation-toggle">
+                                <i class="fas fa-language"></i> عرض الترجمة الإنجليزية
+                            </button>
+                            <div class="english-translation">
+                                <h4><i class="fas fa-cog"></i> System Services</h4>
+                                <ul>
+                                    <li><strong>Resource Allocation:</strong> Distribute system resources (CPU cycles, memory, storage, I/O devices) among users and jobs</li>
+                                    <li><strong>Logging and Accounting:</strong> Track resource usage by users</li>
+                                    <li><strong>Protection and Security:</strong> Control access to resources, authentication, defense against attacks</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="topic-accordion">
+                    <div class="accordion-header">
+                        <h3><i class="fas fa-code"></i> استدعاءات النظام (System Calls)</h3>
+                        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="content-item">
+                            <h4><i class="fas fa-info-circle"></i> مفهوم استدعاءات النظام</h4>
+                            <p>واجهة برمجية للخدمات التي يوفرها نظام التشغيل، تكتب عادةً بلغة عالية المستوى (C أو C++)، يتم الوصول إليها عبر API (واجهة برمجة التطبيقات).</p>
+                            <p><strong>أنواع APIs الشائعة:</strong> Win32 API لنظام Windows، POSIX API لأنظمة UNIX وLinux وMac OS X، Java API لآلة Java الافتراضية.</p>
+                            
+                            <button class="translation-toggle">
+                                <i class="fas fa-language"></i> عرض الترجمة الإنجليزية
+                            </button>
+                            <div class="english-translation">
+                                <h4><i class="fas fa-info-circle"></i> System Calls Concept</h4>
+                                <p>Programming interface to services provided by the OS, typically written in high-level language (C or C++), accessed via API (Application Programming Interface).</p>
+                                <p><strong>Common API Types:</strong> Win32 API for Windows, POSIX API for UNIX, Linux and Mac OS X, Java API for Java Virtual Machine.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item">
+                            <h4><i class="fas fa-list"></i> أنواع استدعاءات النظام</h4>
+                            <ul>
+                                <li><strong>التحكم في العمليات:</strong> إنشاء وإنهاء العمليات، التحكم في التنفيذ</li>
+                                <li><strong>إدارة الملفات:</strong> إنشاء، حذف، فتح، إغلاق، قراءة، كتابة الملفات</li>
+                                <li><strong>إدارة الأجهزة:</strong> طلب، تحرير، قراءة، كتابة الأجهزة</li>
+                                <li><strong>المعلومات والصيانة:</strong> الحصول على الوقت والتاريخ، معلومات النظام</li>
+                                <li><strong>الاتصالات:</strong> إنشاء اتصالات، إرسال واستقبال الرسائل</li>
+                                <li><strong>الحماية:</strong> التحكم في الوصول، الحصول على وتعيين الصلاحيات</li>
+                            </ul>
+                            <button class="translation-toggle">
+                                <i class="fas fa-language"></i> عرض الترجمة الإنجليزية
+                            </button>
+                            <div class="english-translation">
+                                <h4><i class="fas fa-list"></i> Types of System Calls</h4>
+                                <ul>
+                                    <li><strong>Process Control:</strong> Create, terminate processes, control execution</li>
+                                    <li><strong>File Management:</strong> Create, delete, open, close, read, write files</li>
+                                    <li><strong>Device Management:</strong> Request, release, read, write devices</li>
+                                    <li><strong>Information Maintenance:</strong> Get time and date, system information</li>
+                                    <li><strong>Communications:</strong> Create connections, send and receive messages</li>
+                                    <li><strong>Protection:</strong> Control access, get and set permissions</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="topic-accordion">
+                    <div class="accordion-header">
+                        <h3><i class="fas fa-sitemap"></i> هيكلة نظام التشغيل</h3>
+                        <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="content-item">
+                            <h4><i class="fas fa-layer-group"></i> النماذج الهيكلية</h4>
+                            <ul>
+                                <li><strong>الهيكل البسيط:</strong> مثل MS-DOS، محدود الوظائف</li>
+                                <li><strong>الهيكل الطبقي:</strong> نظام التشغيل مقسم إلى طبقات، كل طبقة مبنية على الطبقة السفلية</li>
+                                <li><strong>النواة الصغيرة (Microkernel):</strong> نقل أكبر قدر ممكن من الوظائف إلى فضاء المستخدم، التواصل عبر تمرير الرسائل</li>
+                                <li><strong>النواة الأحادية (Monolithic):</strong> جميع الوظائف في مساحة النواة (مثل UNIX التقليدي)</li>
+                                <li><strong>النموذج المعياري:</strong> استخدام وحدات قابلة للتحميل الديناميكي (مثل Linux)</li>
+                                <li><strong>الأنظمة الهجينة:</strong> مزج عدة نماذج لتحقيق الأداء والأمان (مثل Windows وmacOS)</li>
+                            </ul>
+                            <button class="translation-toggle">
+                                <i class="fas fa-language"></i> عرض الترجمة الإنجليزية
+                            </button>
+                            <div class="english-translation">
+                                <h4><i class="fas fa-layer-group"></i> Structural Models</h4>
+                                <ul>
+                                    <li><strong>Simple Structure:</strong> Like MS-DOS, limited functionality</li>
+                                    <li><strong>Layered Approach:</strong> OS divided into layers, each built on lower layer</li>
+                                    <li><strong>Microkernel:</strong> Move as much functionality to user space, communication via message passing</li>
+                                    <li><strong>Monolithic:</strong> All functions in kernel space (like traditional UNIX)</li>
+                                    <li><strong>Modular:</strong> Use dynamically loadable modules (like Linux)</li>
+                                    <li><strong>Hybrid Systems:</strong> Combine multiple models for performance and security (like Windows and macOS)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item">
+                            <h4><i class="fas fa-mobile-alt"></i> أنظمة التشغيل الحديثة</h4>
+                            <ul>
+                                <li><strong>Android:</strong> مبنية على Linux kernel، Runtime environment مع Dalvik virtual machine</li>
+                                <li><strong>iOS:</strong> مبنية على Mac OS X kernel، Cocoa Touch API للتطبيقات</li>
+                                <li><strong>macOS:</strong> نظام هجين مع Mach microkernel وBSD Unix parts</li>
+                                <li><strong>Linux:</strong> نواة أحادية مع تصميم معياري، مفتوحة المصدر</li>
+                            </ul>
+                            <button class="translation-toggle">
+                                <i class="fas fa-language"></i> عرض الترجمة الإنجليزية
+                            </button>
+                            <div class="english-translation">
+                                <h4><i class="fas fa-mobile-alt"></i> Modern Operating Systems</h4>
+                                <ul>
+                                    <li><strong>Android:</strong> Based on Linux kernel, Runtime environment with Dalvik virtual machine</li>
+                                    <li><strong>iOS:</strong> Based on Mac OS X kernel, Cocoa Touch API for applications</li>
+                                    <li><strong>macOS:</strong> Hybrid system with Mach microkernel and BSD Unix parts</li>
+                                    <li><strong>Linux:</strong> Monolithic kernel with modular design, open source</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Quiz Section -->
+        <section id="quiz" class="content-section">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h2><i class="fas fa-brain"></i> الاختبار التفاعلي - أنظمة التشغيل</h2>
+                    <p>اختبر معرفتك بأسئلة صعبة تعتمد على محتوى المحاضرات. اختر الإجابة الصحيحة لكل سؤال.</p>
+                    <div class="quiz-progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+                
+                <div id="quizContent">
+                    <!-- Questions will be loaded here by JavaScript -->
+                </div>
+                
+                <div class="quiz-controls">
+                    <button class="quiz-btn prev" id="prevBtn" disabled>
+                        <i class="fas fa-arrow-right"></i> السابق
+                    </button>
+                    <button class="quiz-btn next" id="nextBtn">
+                        التالي <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+                
+                <div class="result-container" id="resultContainer">
+                    <h2><i class="fas fa-trophy"></i> نتائج الاختبار</h2>
+                    <div class="score-circle" id="scoreCircle">
+                        <div class="score-text" id="scoreText">0%</div>
+                    </div>
+                    <p class="result-feedback" id="resultFeedback"></p>
+                    <button class="restart-btn" id="restartBtn">
+                        <i class="fas fa-redo"></i> إعادة الاختبار
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer class="container">
+        <p>أنظمة التشغيل الشبكية - الملخص والاختبار التفاعلي للمحاضرات 1 و 2 | إعداد بناءً على محاضرات أ.د......</p>
+        <p>© 2025 مورد تعليمي لأنظمة التشغيل | يحتوي على محتوى عربي وترجمة إنجليزية</p>
+    </footer>
+
+    <script>
+        // Quiz Data - أسئلة صعبة تعتمد على محتوى الملف
+        const quizQuestions = [
+            {
+                question: "في نظام متعدد المعالجات باستخدام المعالجة غير المتماثلة (Asymmetric Multiprocessing)، ما هي الخاصية الأساسية لتوزيع المهام على المعالجات؟",
+                options: [
+                    "يتم تعيين مهمة محددة ومخصصة لكل معالج",
+                    "جميع المعالجات تؤدي جميع المهام بشكل تبادلي",
+                    "يتم تنظيم المعالجات في تسلسل هرمي سيد-عبد فقط",
+                    "يتم إعادة تعيين المهام ديناميكيًا بناءً على حمل المعالج"
+                ],
+                correct: 0,
+                explanation: "في المعالجة غير المتماثلة، يتم تعيين مهمة محددة لكل معالج (مثل معالج واحد يتعامل مع الإدخال/الإخراج، وآخر للحسابات). يختلف هذا عن المعالجة المتماثلة حيث تؤدي جميع المعالجات جميع المهام."
+            },
+            {
+                question: "ما الآلية التي تضمن في بيئة متعددة المعالجات أن جميع وحدات المعالجة المركزية لديها أحدث قيمة للبيانات في ذاكرتها المخبأة؟",
+                options: [
+                    "اتساق ذاكرة التخزين المؤقت (Cache Coherency)",
+                    "الوصول المباشر للذاكرة (Direct Memory Access - DMA)",
+                    "توجيه المقاطعات (Interrupt Vectoring)",
+                    "الإدخال/الإخراج المعنون للذاكرة (Memory-mapped I/O)"
+                ],
+                correct: 0,
+                explanation: "اتساق ذاكرة التخزين المؤقت هي آلية الأجهزة التي تضمن أن جميع وحدات المعالجة المركزية في نظام متعدد المعالجات لديها أحدث قيمة للبيانات في ذواكرها المخبأة الخاصة، مما يمنع مشاكل البيانات القديمة."
+            },
+            {
+                question: "في سياق أمان نظام التشغيل، ماذا تسمح 'تصعيد الصلاحيات' (Privilege Escalation) للمستخدم بالقيام به؟",
+                options: [
+                    "التغيير إلى معرف فعال بصلاحيات أكثر",
+                    "الوصول إلى أي ملف في النظام دون قيود",
+                    "تجاوز جميع آليات المصادقة",
+                    "تعديل نواة نظام التشغيل مباشرة"
+                ],
+                correct: 0,
+                explanation: "تصعيد الصلاحيات يسمح للمستخدم بالتغيير إلى معرف فعال بصلاحيات أكثر، وهي آلية خاضعة للتحكم في إطار أمان نظام التشغيل، وليست وصولاً غير محدود."
+            },
+            {
+                question: "ما هو الغرض الأساسي من 'بت الوضع' (Mode Bit) في التشغيل ثنائي الوضع لنظام التشغيل؟",
+                options: [
+                    "للتمييز بين تنفيذ وضع المستخدم ووضع النواة",
+                    "للتعبير عما إذا كانت وحدة المعالجة المركزية حالياً خاملة أو مشغولة",
+                    "للتبديل بين حالات توفير الطاقة المختلفة",
+                    "للتبديل بين أوضاع التشغيل 32-bit و64-bit"
+                ],
+                correct: 0,
+                explanation: "بت الوضع هو ميزة أجهزة تشير إلى ما إذا كانت وحدة المعالجة المركزية تنفذ في وضع المستخدم (مقيد) أو وضع النواة (مميز)، وهو أساسي لحماية النظام."
+            },
+            {
+                question: "في الإدخال/الإخراج المعتمد على المقاطعات، ما هي ميزة استخدام الوصول المباشر للذاكرة (DMA)؟",
+                options: [
+                    "يتم إنشاء مقاطعة واحدة فقط لكل كتلة بيانات بدلاً من كل بايت",
+                    "يلغي الحاجة إلى برامج تشغيل الأجهزة تماماً",
+                    "يسمح للبرامج المستخدمة بالوصول المباشر إلى سجلات الأجهزة",
+                    "يمكن أجهزة الإدخال/الإخراج من تنفيذ تعليمات وحدة المعالجة المركزية"
+                ],
+                correct: 0,
+                explanation: "يسمح DMA لأجهزة الإدخال/الإخراج عالية السرعة بنقل كتل البيانات مباشرة من/إلى الذاكرة دون تدخل وحدة المعالجة المركزية لكل بايت، مما يولد مقاطعة واحدة فقط لكل كتلة بدلاً من مقاطعة لكل بايت."
+            },
+            {
+                question: "ما الفرق الرئيسي بين أنظمة البرمجة المتعددة (Multiprogramming) وأنظمة تعدد المهام (Multitasking/Timesharing)؟",
+                options: [
+                    "تعدد المهام يوفر حوسبة تفاعلية بزمن استجابة أقل من ثانية واحدة",
+                    "البرمجة المتعددة تتطلب ذاكرة افتراضية بينما تعدد المهام لا يتطلب",
+                    "تعدد المهام يستخدم فقط في أنظمة المعالجة الدفعية (Batch)",
+                    "البرمجة المتعددة تدعم عدداً أكبر من المستخدمين المتزامنين من تعدد المهام"
+                ],
+                correct: 0,
+                explanation: "التمييز الرئيسي هو أن تعدد المهام (المشاركة الزمنية) يوفر حوسبة تفاعلية بأزمنة استجابة سريعة (<1 ثانية)، مما يسمح للمستخدمين بالتفاعل مع البرامج أثناء تشغيلها، على عكس أنظمة البرمجة المتعددة الدفعية التقليدية."
+            },
+            {
+                question: "في التسلسل الهرمي للتخزين، ما هي العلاقة بين الذاكرة الرئيسية والتخزين الثانوي فيما يتعلق بالتخزين المؤقت؟",
+                options: [
+                    "يمكن النظر إلى الذاكرة الرئيسية كذاكرة تخزين مؤقت للتخزين الثانوي",
+                    "التخزين الثانوي يعمل كذاكرة تخزين مؤقت للذاكرة الرئيسية",
+                    "هما مستقلان بدون علاقة تخزين مؤقت",
+                    "كلاهما يخزن مؤقتاً بيانات من التخزين من المستوى الثالث"
+                ],
+                correct: 0,
+                explanation: "تعمل الذاكرة الرئيسية كذاكرة تخزين مؤقت للتخزين الثانوي، حيث تحتفظ بالبيانات التي يتم الوصول إليها بشكل متكرر من الأقراص لتحسين الأداء، بشكل مشابه لكيفية احتفاظ ذاكرة التخزين المؤقت لوحدة المعالجة المركزية بالبيانات التي يتم الوصول إليها بشكل متكرر من الذاكرة الرئيسية."
+            },
+            {
+                question: "ما الذي يميز 'الفخ' أو 'الاستثناء' (Trap/Exception) عن أنواع المقاطعات الأخرى في نظام التشغيل؟",
+                options: [
+                    "هو مقاطعة يتم إنشاؤها بواسطة البرنامج بسبب أخطاء أو طلبات مستخدم",
+                    "له أولوية أعلى من مقاطعات الأجهزة",
+                    "يمكن إنشاؤه فقط بواسطة وحدة إدارة الذاكرة",
+                    "يتطلب تفاعل جهاز مادي ليحدث"
+                ],
+                correct: 0,
+                explanation: "الفخ أو الاستثناء هو مقاطعة يتم إنشاؤها بواسطة البرنامج، إما بسبب أخطاء (مثل القسمة على صفر) أو طلبات مستخدم (استدعاءات النظام)، على عكس مقاطعات الأجهزة من الأجهزة."
+            },
+            {
+                question: "في الحوسبة السحابية، ما الذي يميز 'السحابة الهجينة' (Hybrid Cloud) عن نماذج النشر الأخرى؟",
+                options: [
+                    "تتضمن مكونات سحابة عامة وخاصة معاً",
+                    "تستخدم فقط تقنيات افتراضية من بائعين متعددين",
+                    "تخدم حصرياً المنظمات الحكومية",
+                    "تتطلب أجهزة مادية مخصصة لكل عميل"
+                ],
+                correct: 0,
+                explanation: "تجمع السحابة الهجينة بين مكونات السحابة العامة والخاصة، مما يسمح للمنظمات بالاحتفاظ بالبيانات الحساسة في سحابة خاصة مع الاستفادة من موارد السحابة العامة لأحمال العمل الأخرى."
+            },
+            {
+                question: "ما هي الوظيفة الأساسية لـ'برنامج تشغيل الجهاز' (Device Driver) في نظام التشغيل؟",
+                options: [
+                    "توفير واجهة موحدة بين متحكمات الأجهزة والنواة",
+                    "التحكم المباشر في الأجهزة دون تدخل نظام التشغيل",
+                    "استبدال الحاجة إلى آليات معالجة المقاطعات",
+                    "السماح لتطبيقات المستخدم بالوصول المباشر إلى الأجهزة"
+                ],
+                correct: 0,
+                explanation: "توفر برامج تشغيل الأجهزة واجهة موحدة بين متحكمات الأجهزة ونواة نظام التشغيل، مجردة التفاصيل المحددة للأجهزة وإدارة عمليات الإدخال/الإخراج بشكل متناسق."
+            }
+        ];
+
+        // الترجمة الإنجليزية للأسئلة (للتوضيح)
+        const quizQuestionsEnglish = [
+            {
+                question: "In a multiprocessor system with asymmetric multiprocessing, what is the primary characteristic of processor task assignment?",
+                options: [
+                    "Each processor is assigned a specific, dedicated task",
+                    "All processors perform all tasks interchangeably",
+                    "Processors are organized in a master-slave hierarchy only",
+                    "Tasks are dynamically reassigned based on processor load"
+                ],
+                correct: 0
+            },
+            {
+                question: "What mechanism ensures that in a multiprocessor environment, all CPUs have the most recent value of data in their cache?",
+                options: [
+                    "Cache coherency",
+                    "Direct Memory Access (DMA)",
+                    "Interrupt vectoring",
+                    "Memory-mapped I/O"
+                ],
+                correct: 0
+            },
+            {
+                question: "In the context of operating system security, what does 'privilege escalation' allow a user to do?",
+                options: [
+                    "Change to an effective ID with more rights",
+                    "Access any file on the system without restrictions",
+                    "Bypass all authentication mechanisms",
+                    "Modify the operating system kernel directly"
+                ],
+                correct: 0
+            },
+            {
+                question: "What is the primary purpose of the 'mode bit' in dual-mode operation of an operating system?",
+                options: [
+                    "To distinguish between user mode and kernel mode execution",
+                    "To indicate whether the CPU is currently idle or busy",
+                    "To toggle between different power-saving states",
+                    "To switch between 32-bit and 64-bit operation modes"
+                ],
+                correct: 0
+            },
+            {
+                question: "In interrupt-driven I/O, what is the advantage of using Direct Memory Access (DMA)?",
+                options: [
+                    "Only one interrupt is generated per block of data instead of per byte",
+                    "It eliminates the need for device drivers entirely",
+                    "It allows user programs to directly access hardware registers",
+                    "It enables I/O devices to execute CPU instructions"
+                ],
+                correct: 0
+            },
+            {
+                question: "What is a key difference between multiprogramming and multitasking (timesharing) systems?",
+                options: [
+                    "Multitasking provides interactive computing with response time <1 second",
+                    "Multiprogramming requires virtual memory while multitasking does not",
+                    "Multitasking is only used in batch processing systems",
+                    "Multiprogramming supports more concurrent users than multitasking"
+                ],
+                correct: 0
+            },
+            {
+                question: "In the storage hierarchy, what is the relationship between main memory and secondary storage regarding caching?",
+                options: [
+                    "Main memory can be viewed as a cache for secondary storage",
+                    "Secondary storage acts as a cache for main memory",
+                    "They are independent with no caching relationship",
+                    "They both cache data from tertiary storage"
+                ],
+                correct: 0
+            },
+            {
+                question: "What distinguishes a 'trap' or 'exception' from other types of interrupts in an operating system?",
+                options: [
+                    "It is a software-generated interrupt caused by errors or user requests",
+                    "It has higher priority than hardware interrupts",
+                    "It can only be generated by the memory management unit",
+                    "It requires physical device interaction to occur"
+                ],
+                correct: 0
+            },
+            {
+                question: "In cloud computing, what distinguishes a 'hybrid cloud' from other deployment models?",
+                options: [
+                    "It includes both public and private cloud components",
+                    "It uses only virtualization technologies from multiple vendors",
+                    "It exclusively serves government organizations",
+                    "It requires dedicated physical hardware for each customer"
+                ],
+                correct: 0
+            },
+            {
+                question: "What is the primary function of a 'device driver' in an operating system?",
+                options: [
+                    "To provide a uniform interface between device controllers and the kernel",
+                    "To directly control hardware without OS intervention",
+                    "To replace the need for interrupt handling mechanisms",
+                    "To allow user applications direct access to hardware"
+                ],
+                correct: 0
+            }
+        ];
+
+        // DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    // Update active tab button
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Show active content section
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === tabId) {
+                            section.classList.add('active');
+                        }
+                    });
+                    
+                    // If switching to quiz, initialize it
+                    if (tabId === 'quiz' && currentQuestionIndex === -1) {
+                        initQuiz();
+                    }
+                });
+            });
+            
+            // Accordion functionality for summary section
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    header.classList.toggle('active');
+                    content.classList.toggle('active');
+                });
+            });
+            
+            // Translation toggle functionality
+            const translationToggles = document.querySelectorAll('.translation-toggle');
+            translationToggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const translation = e.target.parentElement.querySelector('.english-translation');
+                    translation.classList.toggle('active');
+                    
+                    if (translation.classList.contains('active')) {
+                        e.target.innerHTML = '<i class="fas fa-language"></i> إخفاء الترجمة الإنجليزية';
+                    } else {
+                        e.target.innerHTML = '<i class="fas fa-language"></i> عرض الترجمة الإنجليزية';
+                    }
+                });
+            });
+            
+            // Initialize quiz variables
+            let currentQuestionIndex = -1;
+            let userAnswers = new Array(quizQuestions.length).fill(null);
+            let quizInitialized = false;
+            
+            // DOM elements for quiz
+            const quizContent = document.getElementById('quizContent');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressBar = document.getElementById('progressBar');
+            const resultContainer = document.getElementById('resultContainer');
+            const scoreText = document.getElementById('scoreText');
+            const scoreCircle = document.getElementById('scoreCircle');
+            const resultFeedback = document.getElementById('resultFeedback');
+            const restartBtn = document.getElementById('restartBtn');
+            
+            // Initialize the quiz
+            function initQuiz() {
+                if (quizInitialized) return;
+                
+                currentQuestionIndex = 0;
+                userAnswers.fill(null);
+                renderQuestion();
+                updateProgressBar();
+                quizInitialized = true;
+            }
+            
+            // Render the current question
+            function renderQuestion() {
+                const question = quizQuestions[currentQuestionIndex];
+                const questionEng = quizQuestionsEnglish[currentQuestionIndex];
+                
+                let optionsHTML = '';
+                question.options.forEach((option, index) => {
+                    const isSelected = userAnswers[currentQuestionIndex] === index;
+                    const optionClass = isSelected ? 'option selected' : 'option';
+                    
+                    optionsHTML += `
+                        <div class="${optionClass}" data-index="${index}">
+                            <div class="option-label">${String.fromCharCode(65 + index)}</div>
+                            <div class="option-text">
+                                <strong>${option}</strong>
+                                <div style="font-size: 0.9rem; color: #666; margin-top: 5px;">
+                                    ${questionEng.options[index]}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                quizContent.innerHTML = `
+                    <div class="quiz-question">
+                        <h3>السؤال ${currentQuestionIndex + 1} من ${quizQuestions.length}</h3>
+                        <div class="question-text">
+                            <p><strong>${question.question}</strong></p>
+                            <p style="color: #666; font-size: 0.95rem; margin-top: 10px; border-top: 1px dashed #ddd; padding-top: 10px;">
+                                <i class="fas fa-language"></i> English: ${questionEng.question}
+                            </p>
+                        </div>
+                        <div class="options-container">
+                            ${optionsHTML}
+                        </div>
+                        ${userAnswers[currentQuestionIndex] !== null ? 
+                          `<div class="answer" style="margin-top: 20px; background: #f8f9fa; padding: 15px; border-radius: 8px; border-right: 4px solid var(--accent);">
+                              <strong><i class="fas fa-lightbulb"></i> الشرح:</strong> ${question.explanation}
+                          </div>` : ''}
+                    </div>
+                `;
+                
+                // Add event listeners to options
+                document.querySelectorAll('.option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const selectedIndex = parseInt(this.getAttribute('data-index'));
+                        selectOption(selectedIndex);
+                    });
+                });
+                
+                // Update button states
+                prevBtn.disabled = currentQuestionIndex === 0;
+                
+                if (currentQuestionIndex === quizQuestions.length - 1) {
+                    nextBtn.innerHTML = 'إرسال الاختبار <i class="fas fa-paper-plane"></i>';
+                    nextBtn.className = 'quiz-btn submit';
+                } else {
+                    nextBtn.innerHTML = 'التالي <i class="fas fa-arrow-left"></i>';
+                    nextBtn.className = 'quiz-btn next';
+                }
+                
+                // Hide result container if showing
+                resultContainer.style.display = 'none';
+                document.querySelector('.quiz-controls').style.display = 'flex';
+            }
+            
+            // Select an option
+            function selectOption(optionIndex) {
+                userAnswers[currentQuestionIndex] = optionIndex;
+                renderQuestion();
+            }
+            
+            // Update progress bar
+            function updateProgressBar() {
+                const progress = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Calculate and display results
+            function showResults() {
+                let correctCount = 0;
+                
+                quizQuestions.forEach((question, index) => {
+                    if (userAnswers[index] === question.correct) {
+                        correctCount++;
+                    }
+                });
+                
+                const score = Math.round((correctCount / quizQuestions.length) * 100);
+                scoreText.textContent = `${score}%`;
+                
+                // Animate the score circle
+                scoreCircle.style.background = `conic-gradient(var(--secondary) 0% ${score}%, #eee ${score}% 100%)`;
+                
+                // Generate feedback
+                let feedback = '';
+                if (score === 100) {
+                    feedback = 'ممتاز! لقد أتقنت مفاهيم أنظمة التشغيل الشبكية!';
+                } else if (score >= 80) {
+                    feedback = 'متفوق! لديك فهم قوي لأنظمة التشغيل الشبكية.';
+                } else if (score >= 60) {
+                    feedback = 'جيد جداً! أنت تعرف المادة جيداً ولكن يمكنك مراجعة بعض النقاط.';
+                } else if (score >= 40) {
+                    feedback = 'مقبول. فكر في مراجعة قسم الملخص لتعزيز معرفتك.';
+                } else {
+                    feedback = 'استمر في الدراسة! راجع الأسئلة المقالية وحاول مرة أخرى.';
+                }
+                
+                resultFeedback.textContent = `أجبت بشكل صحيح على ${correctCount} من أصل ${quizQuestions.length} سؤالاً. ${feedback}`;
+                
+                // Show results and hide quiz controls
+                resultContainer.style.display = 'block';
+                document.querySelector('.quiz-controls').style.display = 'none';
+                quizContent.innerHTML = '';
+            }
+            
+            // Event listeners for quiz navigation
+            prevBtn.addEventListener('click', function() {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    renderQuestion();
+                    updateProgressBar();
+                }
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                if (currentQuestionIndex < quizQuestions.length - 1) {
+                    // Require answer before proceeding (except for the first question which can be skipped)
+                    if (currentQuestionIndex > 0 && userAnswers[currentQuestionIndex] === null) {
+                        alert('الرجاء اختيار إجابة قبل المتابعة.');
+                        return;
+                    }
+                    
+                    currentQuestionIndex++;
+                    renderQuestion();
+                    updateProgressBar();
+                } else {
+                    // Submit quiz
+                    if (userAnswers[currentQuestionIndex] === null) {
+                        alert('الرجاء اختيار إجابة قبل الإرسال.');
+                        return;
+                    }
+                    
+                    // Check if all questions are answered
+                    const unanswered = userAnswers.filter(answer => answer === null).length;
+                    if (unanswered > 0) {
+                        if (!confirm(`لديك ${unanswered} سؤالاً بدون إجابة. هل تريد الإرسال على أي حال؟`)) {
+                            return;
+                        }
+                    }
+                    
+                    showResults();
+                }
+            });
+            
+            // Restart quiz
+            restartBtn.addEventListener('click', function() {
+                currentQuestionIndex = 0;
+                userAnswers.fill(null);
+                renderQuestion();
+                updateProgressBar();
+                resultContainer.style.display = 'none';
+                document.querySelector('.quiz-controls').style.display = 'flex';
+            });
+            
+            // Initialize quiz if quiz tab is active on page load
+            const activeTab = document.querySelector('.tab-btn.active').getAttribute('data-tab');
+            if (activeTab === 'quiz') {
+                initQuiz();
+            }
+        });
+    </script>
+</body>
+</html>
